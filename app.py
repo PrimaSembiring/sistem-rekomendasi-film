@@ -27,20 +27,20 @@ def rekomendasi(movie):
     
     for i in distances[1:6]:  # Ambil 5 film teratas
         movie_id = df_data.iloc[i[0]].movie_id
-        recommended_movies_poster.append(fetch_poster(movie_id))
+        recommended_movies_poster.append(fetch_poster(movie_id)) # mengambil movie_id utk load poster
         recommended_movies_name.append(df_data.iloc[i[0]].title)
     
     return recommended_movies_name, recommended_movies_poster
 
 
 # Judul utama Streamlit
-st.header("Movie Recommendation Using Machine Learning")
+st.header("Movie Recommendation")
 
 #Load file model
 df_data = pickle.load(open('model/movie_list.pkl', 'rb'))
 similarity = pickle.load(open('model/similarity.pkl', 'rb'))
 
-#Penting! Ubah similarity ke numpy array (penyebab error utama)
+#Penting! Ubah similarity ke numpy array
 similarity = np.array(similarity)
 
 df_data = df_data.reset_index(drop=True)
