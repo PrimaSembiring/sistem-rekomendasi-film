@@ -1,0 +1,15 @@
+# Ignore environment folder
+env/
+
+# Ignore system files
+.DS_Store
+
+# Model file besar dari model
+model/
+
+# Abaikan cache & sistem
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
